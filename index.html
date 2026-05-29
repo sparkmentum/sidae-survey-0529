@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시대인재C 사이트 이용 경험 설문</title>
+<style>
+  :root {
+    --primary: #2c5fbf;
+    --primary-hover: #1f4a9c;
+    --bg: #f7f8fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --required: #dc2626;
+    --note: #f3f4f6;
+    --note-border: #d1d5db;
+    --success: #059669;
+    --error: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 80px;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    padding: 12px 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    transition: width 0.3s ease;
+  }
+  .progress-text {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  section {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 20px 18px;
+    margin: 18px 0;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  section h2 {
+    margin: 0 0 16px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 8px;
+  }
+  .question {
+    margin-bottom: 28px;
+  }
+  .question:last-child { margin-bottom: 0; }
+  .q-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+  .q-label .required {
+    color: var(--required);
+    font-weight: 700;
+    margin-left: 2px;
+  }
+  .q-label .optional {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 13px;
+    margin-left: 4px;
+  }
+  .q-note {
+    background: var(--note);
+    border-left: 3px solid var(--note-border);
+    padding: 8px 12px;
+    margin: 6px 0 12px;
+    font-size: 13px;
+    color: var(--muted);
+    border-radius: 4px;
+  }
+  .q-guide {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 4px 0 10px;
+  }
+  .q-guide strong { color: var(--text); }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .options label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .options label:hover {
+    border-color: var(--primary);
+    background: #f5f8fd;
+  }
+  .options input[type="radio"],
+  .options input[type="checkbox"] {
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+  .options input[type="radio"]:checked ~ span,
+  .options input[type="checkbox"]:checked ~ span {
+    font-weight: 600;
+  }
+  .options label:has(input:checked) {
+    border-color: var(--primary);
+    background: #eff5ff;
+  }
+  input[type="text"],
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+  }
+  input[type="text"]:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  textarea {
+    min-height: 70px;
+    resize: vertical;
+  }
+  .other-input {
+    margin-top: 6px;
+    margin-left: 24px;
+  }
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .matrix-table th, .matrix-table td {
+    border: 1px solid var(--border);
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .matrix-table th {
+    background: var(--note);
+    font-weight: 600;
+  }
+  .matrix-table td:first-child {
+    text-align: left;
+    background: #fafbfc;
+    font-weight: 500;
+  }
+  .matrix-options-legend {
+    background: var(--note);
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 8px 0;
+  }
+  .matrix-options-legend div { margin: 2px 0; }
+  .q4-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .q4-table th, .q4-table td {
+    border: 1px solid var(--border);
+    padding: 8px;
+    vertical-align: top;
+  }
+  .q4-table th {
+    background: var(--note);
+    text-align: left;
+    font-weight: 600;
+  }
+  .q4-table .check-cell {
+    text-align: center;
+    width: 50px;
+  }
+  .q4-table input[type="text"] {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+  .q4-table .placeholder-hint {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .intro-box {
+    background: #eef5ff;
+    border: 1px solid #c7dcfb;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+  }
+  .intro-box h3 { margin: 0 0 8px; font-size: 16px; color: var(--primary); }
+  .intro-box .check-list {
+    margin: 10px 0;
+    padding-left: 0;
+    list-style: none;
+  }
+  .intro-box .check-list li {
+    padding: 3px 0;
+    font-size: 13px;
+  }
+  .submit-btn {
+    width: 100%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: background 0.15s;
+  }
+  .submit-btn:hover { background: var(--primary-hover); }
+  .submit-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+  }
+  .hidden { display: none !important; }
+  .error-msg {
+    color: var(--error);
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .success-msg {
+    background: #d1fae5;
+    border: 1px solid var(--success);
+    color: #065f46;
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    margin: 20px 0;
+  }
+  .ref-link {
+    background: #fffbeb;
+    border-left: 3px solid #fbbf24;
+    padding: 8px 12px;
+    margin: 6px 0 12px;
+    font-size: 13px;
+    border-radius: 4px;
+  }
+  @media (max-width: 480px) {
+    .container { padding: 12px 10px 60px; }
+    section { padding: 16px 12px; }
+    header h1 { font-size: 16px; }
+    .options label { font-size: 13px; padding: 9px 10px; }
+    .matrix-table th, .matrix-table td { padding: 6px 4px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>시대인재C 사이트 이용 경험 설문</h1>
+  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+  <div class="progress-text"><span id="progress-text">0%</span> 진행됨</div>
+</header>
+
+<form id="survey" novalidate>
+
+  <!-- Intro -->
+  <section id="intro">
+    <div class="intro-box">
+      <h3>안녕하세요. 시대인재C입니다.</h3>
+      <p>시대인재C 사이트와 콘텐츠를 더 잘 만들기 위해, 이용해보신 분들의 솔직한 의견을 듣고자 합니다.</p>
+      <p>이 설문은 시대인재 학원을 몇 년 전에 다니셨던 분께도 적합하게 설계되어 있습니다. 당시 기억나는 만큼만 답해주셔도 충분합니다.</p>
+      <p><strong>소요 시간:</strong> 약 10~13분</p>
+      <ul class="check-list">
+        <li>✅ 익명 처리됩니다</li>
+        <li>✅ 답변은 사이트/상품 개선 목적에만 사용됩니다</li>
+      </ul>
+    </div>
+    <div class="q-note">
+      <strong>답변 작성 안내</strong><br>
+      • 기억이 안 나는 부분은 비워두셔도 괜찮습니다.<br>
+      • 연도는 모두 <strong>"학년도"</strong>로 적어주세요. (예: 2025년 11월 수능 = 2026학년도)
+    </div>
+  </section>
+
+  <!-- Section 1 -->
+  <section data-section="1">
+    <h2>1. 응답자 기본 정보</h2>
+
+    <div class="question">
+      <label class="q-label">Q1. 합격하신 학교와 학과(전공)를 적어주세요.<span class="required">*</span></label>
+      <div class="q-guide">예) 서울대학교 경영학과</div>
+      <input type="text" name="q1" required>
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q2. 어떤 입시 경로로 합격하셨나요?<span class="required">*</span></label>
+      <div class="options" data-radio="q2">
+        <label><input type="radio" name="q2" value="현역 합격 (고3)" required> <span>현역 합격 (고3)</span></label>
+        <label><input type="radio" name="q2" value="재수 합격 (졸업 후 1년 더 공부)"> <span>재수 합격 (졸업 후 1년 더 공부)</span></label>
+        <label><input type="radio" name="q2" value="3수 이상 합격 (졸업 후 2년 이상, 1년 단위 추가 공부)"> <span>3수 이상 합격 (졸업 후 2년 이상, 1년 단위 추가 공부)</span></label>
+        <label><input type="radio" name="q2" value="반수 합격 (대학 입학 후 반 년 공부, 첫 반수)"> <span>반수 합격 (대학 입학 후 반 년 공부, 첫 반수)</span></label>
+        <label><input type="radio" name="q2" value="N반수 합격 (3반수·4반수 등, 반 년 단위 추가 공부)"> <span>N반수 합격 (3반수·4반수 등, 반 년 단위 추가 공부)</span></label>
+        <label><input type="radio" name="q2" value="__other__" data-other="q2_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q2_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q3. 합격(=대학 입학) 연도는 언제인가요?<span class="required">*</span></label>
+      <div class="options" data-radio="q3">
+        <label><input type="radio" name="q3" value="2026학년도 (2025년 11월 수능, 올해)" required> <span>2026학년도 (2025년 11월 수능, 올해)</span></label>
+        <label><input type="radio" name="q3" value="2025학년도 (2024년 11월 수능)"> <span>2025학년도 (2024년 11월 수능)</span></label>
+        <label><input type="radio" name="q3" value="2024학년도 (2023년 11월 수능)"> <span>2024학년도 (2023년 11월 수능)</span></label>
+        <label><input type="radio" name="q3" value="2023학년도 (2022년 11월 수능)"> <span>2023학년도 (2022년 11월 수능)</span></label>
+        <label><input type="radio" name="q3" value="__other__" data-other="q3_other"> <span>2022학년도 이전 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q3_other" placeholder="예) 2021학년도">
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section data-section="2">
+    <h2>2. 학원 이용 및 시대C 이용 경험</h2>
+
+    <div class="question">
+      <label class="q-label">Q4. 어떤 시대인재 학원 서비스를 언제 이용하셨나요? (해당 항목 모두 선택)<span class="required">*</span></label>
+      <div class="q-guide">시기는 <strong>학년도 + 본인 시기</strong>로 적어주세요. 예) <code>2024학년도 / 재수 시</code>. 재종의 "반수반"은 <strong>시대인재 재종</strong>에 체크 후 시기 칸에 <code>반수반</code>이라고 적어주세요.</div>
+      <table class="q4-table">
+        <thead>
+          <tr><th>서비스</th><th class="check-cell">체크</th><th>이용 시기 (학년도 / 본인 시기)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>시대인재 단과</th>
+            <td class="check-cell"><input type="checkbox" name="q4_dangwa" value="시대인재 단과"></td>
+            <td><input type="text" name="q4_dangwa_period" placeholder="예) 2023학년도 / 고3 1학기"></td>
+          </tr>
+          <tr>
+            <th>시대인재 라이브</th>
+            <td class="check-cell"><input type="checkbox" name="q4_live" value="시대인재 라이브"></td>
+            <td><input type="text" name="q4_live_period" placeholder="예) 2024학년도 / 재수 시"></td>
+          </tr>
+          <tr>
+            <th>시대인재 재종(재수종합) — 정규반·반수반 포함</th>
+            <td class="check-cell"><input type="checkbox" name="q4_jaejong" value="시대인재 재종"></td>
+            <td><input type="text" name="q4_jaejong_period" placeholder="예) 2024학년도 / 재수 시 (정규반)"></td>
+          </tr>
+          <tr>
+            <th>그 외 시대인재 계열 서비스</th>
+            <td class="check-cell"><input type="checkbox" name="q4_other" value="기타"></td>
+            <td><input type="text" name="q4_other_period" placeholder="예) 특정 캠퍼스명, 단기 특강 등"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 14px;">
+        <label class="q-label" style="font-weight:500;">Q4 (선택). 여러 서비스를 거치셨다면, 어떤 순서로 다니셨는지 한 줄로 적어주세요.</label>
+        <div class="q-guide">형식: <code>[학년도/본인 시기] 서비스 → [학년도/본인 시기] 서비스</code></div>
+        <textarea name="q4_order" placeholder="예) 2023학년도 고3 단과 → 2024학년도 재수 시 재종(정규반) → 2025학년도 반수 시 재종(반수반)"></textarea>
+      </div>
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q5. 시대인재C 사이트에서 모의고사/교재 등을 구매하신 적이 있나요?<span class="required">*</span></label>
+      <div class="q-note">
+        <strong>시대인재C</strong>: 시대인재 콘텐츠(서바이벌 모의고사, 브릿지, 트러스 등)를 판매하는 사이트로, 학원 시간표 확인/수강신청을 할 수 있는 사이트와는 별개의 사이트입니다.
+      </div>
+      <div class="ref-link">📎 사이트 주소: <a href="https://www.sdijc.com/main" target="_blank" rel="noopener">https://www.sdijc.com/main</a></div>
+      <div class="options" data-radio="q5">
+        <label><input type="radio" name="q5" value="네, 여러 번 구매했습니다" required> <span>네, 여러 번 구매했습니다</span></label>
+        <label><input type="radio" name="q5" value="네, 한 번 구매해봤습니다"> <span>네, 한 번 구매해봤습니다</span></label>
+        <label><input type="radio" name="q5" value="아니요, 사이트는 봤지만 구매하지 않았습니다"> <span>아니요, 사이트는 봤지만 구매하지 않았습니다</span></label>
+        <label><input type="radio" name="q5" value="시대인재C 사이트 자체가 처음입니다"> <span>시대인재C 사이트 자체가 처음입니다</span></label>
+      </div>
+    </div>
+
+    <div id="q6-block">
+      <div class="question">
+        <label class="q-label">Q6-1. 당시 시대인재C 사이트에 들어가셨을 때, 가장 자주 하셨던 행동 1가지를 골라주세요.<span class="required">*</span></label>
+        <div class="options" data-radio="q6_1">
+          <label><input type="radio" name="q6_1" value="내 성적표·등급·점수를 확인하러 들어갔다"> <span>내 성적표·등급·점수를 확인하러 들어갔다</span></label>
+          <label><input type="radio" name="q6_1" value="사고 싶은 상품(회차·PACK 등)이 이미 정해져 있어서, 바로 그 페이지로 갔다"> <span>사고 싶은 상품(회차·PACK 등)이 이미 정해져 있어서, 바로 그 페이지로 갔다</span></label>
+          <label><input type="radio" name="q6_1" value="어떤 상품이 새로 나왔는지 둘러봤다"> <span>어떤 상품이 새로 나왔는지 둘러봤다</span></label>
+          <label><input type="radio" name="q6_1" value="시즌·이벤트·할인 같은 공지를 확인하러 들어갔다"> <span>시즌·이벤트·할인 같은 공지를 확인하러 들어갔다</span></label>
+          <label><input type="radio" name="q6_1" value="__other__" data-other="q6_1_other"> <span>그 외 (직접 입력)</span></label>
+        </div>
+        <input type="text" class="other-input hidden" name="q6_1_other" placeholder="직접 입력">
+      </div>
+
+      <div class="question">
+        <label class="q-label">Q6-1-2. (선택) 그 행동을 했던 이유를 한 줄로 적어주세요.<span class="optional">— 비워두셔도 됩니다</span></label>
+        <div class="q-guide">예) 모의고사 보고 나면 무조건 성적표 보러 들어갔다</div>
+        <textarea name="q6_1_2"></textarea>
+      </div>
+
+      <div class="question">
+        <label class="q-label">Q6-2. 상품을 <strong>홈 또는 모든 상품 리스트</strong>에서 "탐색"한다고 할 때, 어떤 순서가 가장 자연스러우신가요?<span class="required">*</span></label>
+        <div class="q-guide">살 상품이 늘 미리 정해져 있어서 탐색해본 적이 거의 없다면, 마지막에서 두 번째 선지를 선택해주세요.</div>
+        <div class="options" data-radio="q6_2">
+          <label><input type="radio" name="q6_2" value="과목 → 단계(개념·N제·모의고사 등) (예: 수학 → N제)"> <span>과목 → 단계(개념·N제·모의고사 등) <em>(예: 수학 → N제)</em></span></label>
+          <label><input type="radio" name="q6_2" value="과목 → 강사 이름 (예: 수학 → ○○쌤)"> <span>과목 → 강사 이름 <em>(예: 수학 → ○○쌤)</em></span></label>
+          <label><input type="radio" name="q6_2" value="과목 → 시리즈 이름 (예: 수학 → 서바이벌)"> <span>과목 → 시리즈 이름 <em>(예: 수학 → 서바이벌)</em></span></label>
+          <label><input type="radio" name="q6_2" value="단계(개념·N제·모의고사 등) → 과목 (예: 모의고사 → 수학)"> <span>단계(개념·N제·모의고사 등) → 과목 <em>(예: 모의고사 → 수학)</em></span></label>
+          <label><input type="radio" name="q6_2" value="강사 이름 → 그 강사의 상품들 (예: ○○쌤 페이지에서 둘러봄)"> <span>강사 이름 → 그 강사의 상품들 <em>(예: ○○쌤 페이지에서 둘러봄)</em></span></label>
+          <label><input type="radio" name="q6_2" value="시리즈 이름 → 그 시리즈 안에서 과목/회차 (예: 서바이벌 → 수학 N회차)"> <span>시리즈 이름 → 그 시리즈 안에서 과목/회차 <em>(예: 서바이벌 → 수학 N회차)</em></span></label>
+          <label><input type="radio" name="q6_2" value="홈 화면의 추천·랭킹·신상품을 둘러보면서 정한다 (정해진 순서 없음)"> <span>홈 화면의 추천·랭킹·신상품을 둘러보면서 정한다 (정해진 순서 없음)</span></label>
+          <label><input type="radio" name="q6_2" value="살 상품이 늘 정해져 있어서 탐색 자체를 거의 안 한다"> <span>살 상품이 늘 정해져 있어서 탐색 자체를 거의 안 한다</span></label>
+          <label><input type="radio" name="q6_2" value="__other__" data-other="q6_2_other"> <span>그 외 (직접 입력)</span></label>
+        </div>
+        <input type="text" class="other-input hidden" name="q6_2_other" placeholder="직접 입력">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3a: Non-buyer -->
+  <section data-section="3a" class="hidden" id="non-buyer-block">
+    <h2>3. 시대인재C를 알지만 구매하지 않은 경험</h2>
+    <div class="q-note">아래 문항은 시대인재 학원에 다니던 당시를 떠올리면서 답해주세요. 사이트 자체에 대한 현재 인상은 뒤에서 따로 묻습니다.</div>
+
+    <div class="question">
+      <label class="q-label">Q7a. 시대인재C를 처음 알게 된 계기를 알려주세요. (모두 선택)<span class="required">*</span></label>
+      <div class="options">
+        <label><input type="checkbox" name="q7a" value="시대인재 학원에서 안내받음 (게시판·강사·교재 등)"> <span>시대인재 학원에서 안내받음 (게시판·강사·교재 등)</span></label>
+        <label><input type="checkbox" name="q7a" value="시대인재 다른 사이트를 이용하다가 발견"> <span>시대인재 다른 사이트를 이용하다가 발견</span></label>
+        <label><input type="checkbox" name="q7a" value="친구·지인 추천"> <span>친구·지인 추천</span></label>
+        <label><input type="checkbox" name="q7a" value="SNS·인터넷 검색 (블로그·유튜브·커뮤니티 등)"> <span>SNS·인터넷 검색 (블로그·유튜브·커뮤니티 등)</span></label>
+        <label><input type="checkbox" name="q7a" value="광고 (디스플레이·검색·인스타 등)"> <span>광고 (디스플레이·검색·인스타 등)</span></label>
+        <label><input type="checkbox" name="q7a" value="__other__" data-other="q7a_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q7a_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q8a-1. 시대인재C를 알면서도 구매하지 않은 이유를 모두 선택해주세요.<span class="required">*</span></label>
+      <div class="options">
+        <label><input type="checkbox" name="q8a_1" value="가격이 부담스러웠다 (개인 판단 또는 가정 형편)"> <span>가격이 부담스러웠다 (개인 판단 또는 가정 형편)</span></label>
+        <label><input type="checkbox" name="q8a_1" value="학원에서 이미 비슷한 콘텐츠를 받고 있어서"> <span>학원에서 이미 비슷한 콘텐츠를 받고 있어서</span></label>
+        <label><input type="checkbox" name="q8a_1" value="어떤 상품을 골라야 할지 모르겠어서 망설였다"> <span>어떤 상품을 골라야 할지 모르겠어서 망설였다</span></label>
+        <label><input type="checkbox" name="q8a_1" value="다른 회사·강사 콘텐츠를 사용 중이었다 (대성/메가/특정 인강 강사 등)"> <span>다른 회사·강사 콘텐츠를 사용 중이었다 (대성/메가/특정 인강 강사 등)</span></label>
+        <label><input type="checkbox" name="q8a_1" value="필요성을 못 느꼈다"> <span>필요성을 못 느꼈다</span></label>
+        <label><input type="checkbox" name="q8a_1" value="사이트가 불편해서 결제까지 가지 못했다"> <span>사이트가 불편해서 결제까지 가지 못했다</span></label>
+        <label><input type="checkbox" name="q8a_1" value="무료/저렴한 다른 자료로 충분했다"> <span>무료/저렴한 다른 자료로 충분했다</span></label>
+        <label><input type="checkbox" name="q8a_1" value="__other__" data-other="q8a_1_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q8a_1_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q8a-2. 가장 결정적이었던 이유를 한 줄로 적어주세요.<span class="required">*</span></label>
+      <div class="q-guide">형식: <code>[Q8a-1에서 고른 항목] — 본인 상황</code></div>
+      <textarea name="q8a_2" placeholder="예) 학원에서 이미 비슷한 콘텐츠를 받고 있어서 — 재종에서 매주 모의고사를 봐서 굳이 또 살 필요 없다고 생각했음" required></textarea>
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q9a. 시대인재C에서 아래 같은 콘텐츠를 팔았다면, 그때 구매하셨을 것 같은 것을 모두 골라주세요.<span class="required">*</span></label>
+      <div class="options">
+        <label><input type="checkbox" name="q9a" value="전국 모의평가 (= 서바이벌 프로, 월 단위 전국 모의고사, 성적표 제공)"> <span><strong>전국 모의평가</strong> (= 서바이벌 프로, 월 단위 전국 모의고사, 성적표 제공)</span></label>
+        <label><input type="checkbox" name="q9a" value="수능 실전 모의고사 패키지 (= 서바이벌 모의고사)"> <span><strong>수능 실전 모의고사 패키지</strong> (= 서바이벌 모의고사)</span></label>
+        <label><input type="checkbox" name="q9a" value="수능 직전 최종점검 PACK (= 6/9 모평 반영한 최종 파이널 모의고사 패키지)"> <span><strong>수능 직전 최종점검 PACK</strong> (= 6/9 모평 반영한 최종 파이널 모의고사 패키지)</span></label>
+        <label><input type="checkbox" name="q9a" value="시대인재 선생님 제작 모의고사 (단과/출강 선생님이 직접 출제한 신규 모고)"> <span><strong>시대인재 선생님 제작 모의고사</strong> (단과/출강 선생님이 직접 출제한 신규 모고)</span></label>
+        <label><input type="checkbox" name="q9a" value="수능 기출 재해석 교재 (= 시대인재 기출 문제집)"> <span><strong>수능 기출 재해석 교재</strong> (= 시대인재 기출 문제집)</span></label>
+        <label><input type="checkbox" name="q9a" value="브릿지 모의고사 (= 중상~상 난이도, 시간 관리 전략용 테마 모의고사)"> <span><strong>브릿지 모의고사</strong> (= 중상~상 난이도, 시간 관리 전략용 테마 모의고사)</span></label>
+        <label><input type="checkbox" name="q9a" value="트러스 모의고사 (= 쉬운 4점·어려운 3점 정리용 테마 모의고사)"> <span><strong>트러스 모의고사</strong> (= 쉬운 4점·어려운 3점 정리용 테마 모의고사)</span></label>
+        <label><input type="checkbox" name="q9a" value="시대인재 선생님 약점 보완 교재 (= 강은양 선생님 리비에스 등)"> <span><strong>시대인재 선생님 약점 보완 교재</strong> (= 강은양 선생님 리비에스 등)</span></label>
+        <label><input type="checkbox" name="q9a" value="수능 파이널 압축 교재 (6/9 모평 경향 반영해서 반드시 봐야 할 기출문제·변형문제·함정 유도 개념 등만 정리)"> <span><strong>수능 파이널 압축 교재</strong> (6/9 모평 경향 반영해서 반드시 봐야 할 기출문제·변형문제·함정 유도 개념 등만 정리한 교재)</span></label>
+        <label><input type="checkbox" name="q9a" value="합격생 학습 루틴 자료집"> <span><strong>합격생 학습 루틴 자료집</strong></span></label>
+        <label><input type="checkbox" name="q9a" value="약점만 모은 추가 문제 + 복습자료 (전국 모의고사 응시 결과를 반영)"> <span><strong>약점만 모은 추가 문제 + 복습자료</strong> (전국 모의고사 응시 결과를 반영)</span></label>
+        <label><input type="checkbox" name="q9a" value="__other__" data-other="q9a_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q9a_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q9a-2. (선택) 위에서 고르신 것 중, 특히 본인에게 컸을 것 같은 콘텐츠 <strong>1개</strong>만 적어주세요.<span class="optional">— 비워두셔도 됩니다</span></label>
+      <div class="q-guide">형식: <code>[보기에서 그대로 옮긴 이름] — 이유</code></div>
+      <textarea name="q9a_2" placeholder="예) 수능 D-30 압축본 — 수능 한 달 전엔 뭘 풀어야 할지 막막했음"></textarea>
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q10a. 시대인재C에 이런 서비스/혜택이 있었다면 구매하셨을 것 같은 것을 모두 골라주세요.<span class="required">*</span></label>
+      <div class="options">
+        <label><input type="checkbox" name="q10a" value="결제 전 1회차 무료 샘플 (구매 전, 그 상품의 1회차를 무료로 미리 풀어볼 수 있음)"> <span>결제 전 1회차 무료 샘플 (구매 전, 그 상품의 1회차를 무료로 미리 풀어볼 수 있음)</span></label>
+        <label><input type="checkbox" name="q10a" value="5,000원 체험권 (정가와 상관없이 첫 1회 응시를 5,000원에 해볼 수 있음)"> <span>5,000원 체험권 (정가와 상관없이 첫 1회 응시를 5,000원에 해볼 수 있음)</span></label>
+        <label><input type="checkbox" name="q10a" value="첫 회차 1과목 완전 무료 응시 (첫 회차의 1과목만 완전 무료로 응시)"> <span>첫 회차 1과목 완전 무료 응시 (첫 회차의 1과목만 완전 무료로 응시)</span></label>
+        <label><input type="checkbox" name="q10a" value="학원생 한정 할인 (예: 20~50% 할인)"> <span>학원생 한정 할인 (예: 20~50% 할인)</span></label>
+        <label><input type="checkbox" name="q10a" value="첫 구매 전용 할인 쿠폰"> <span>첫 구매 전용 할인 쿠폰</span></label>
+        <label><input type="checkbox" name="q10a" value="친구와 함께 응시 시 추가 할인"> <span>친구와 함께 응시 시 추가 할인</span></label>
+        <label><input type="checkbox" name="q10a" value="내 성적표·등급 기반 맞춤 추천"> <span>내 성적표·등급 기반 맞춤 추천</span></label>
+        <label><input type="checkbox" name="q10a" value="학원 진도에 맞춰 자동 추천되는 회차/상품"> <span>학원 진도에 맞춰 자동 추천되는 회차/상품</span></label>
+        <label><input type="checkbox" name="q10a" value="학원생 응시자만의 등급·점수 비교 통계"> <span>학원생 응시자만의 등급·점수 비교 통계</span></label>
+        <label><input type="checkbox" name="q10a" value="불만족 시 100% 환불 보장"> <span>불만족 시 100% 환불 보장</span></label>
+        <label><input type="checkbox" name="q10a" value="__other__" data-other="q10a_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q10a_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q10a-2. (선택) 그중 특히 본인에게 컸을 것 같은 조건 <strong>1개</strong>만 적어주세요.<span class="optional">— 비워두셔도 됩니다</span></label>
+      <textarea name="q10a_2" placeholder="예) 학원생 한정 할인 — 50% 할인이라면 부모님 설득 가능했을 듯"></textarea>
+    </div>
+  </section>
+
+  <!-- Section 3b: Buyer -->
+  <section data-section="3b" class="hidden" id="buyer-block">
+    <h2>3. 시대인재C에서 구매한 경험</h2>
+    <div class="q-note">아래 문항은 당시 시대인재C에서 구매했을 때를 떠올리면서 답해주세요. 사이트 현재 인상은 뒤에서 따로 묻습니다.</div>
+
+    <div class="question">
+      <label class="q-label">Q7b. 시대인재C에서 구매하셨던 상품과 산 이유를 적어주세요. (기억나는 범위에서 모두)<span class="required">*</span></label>
+      <div class="q-guide">형식: <code>상품명 — 산 이유</code> 형태로 한 줄씩 나눠 적어주세요.</div>
+      <textarea name="q7b" rows="5" placeholder="예) 서바이벌 프로 수학 — 강의 안 들었던 부분 보충용&#10;PACK 1개 + 서바이벌 모의고사 수학 3회차 — 친구 추천으로 한 번에 구매" required></textarea>
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q8b. 시대인재C 사이트를 쓰면서 짜증났거나 불편했던 순간이 있다면 구체적으로 적어주세요.<span class="required">*</span></label>
+      <div class="ref-link">📎 사이트가 기억 안 나면: <a href="https://www.sdijc.com/main" target="_blank" rel="noopener">https://www.sdijc.com/main</a></div>
+      <div class="q-guide">형식: <strong>언제 / 어디서 / 어떻게</strong> 불편했는지 한 줄로</div>
+      <textarea name="q8b" rows="4" placeholder="예) 모바일 결제 단계에서 카드 입력창이 자꾸 막혔다&#10;서바이벌 시리즈가 어디 카테고리에 있는지 못 찾아서 한참 헤맸다" required></textarea>
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q9b-1. 시대인재C에서 콘텐츠를 구매하던 그 시기에, 같은 학기/시즌에 함께 다니던 학원/환경을 모두 골라주세요.<span class="required">*</span></label>
+      <div class="options">
+        <label><input type="checkbox" name="q9b_1" value="시대인재 단과를 같은 시기에 다니고 있었다"> <span>시대인재 단과를 같은 시기에 다니고 있었다</span></label>
+        <label><input type="checkbox" name="q9b_1" value="시대인재 라이브를 같은 시기에 다니고 있었다"> <span>시대인재 라이브를 같은 시기에 다니고 있었다</span></label>
+        <label><input type="checkbox" name="q9b_1" value="시대인재 재종(재수종합)을 같은 시기에 다니고 있었다"> <span>시대인재 재종(재수종합)을 같은 시기에 다니고 있었다</span></label>
+        <label><input type="checkbox" name="q9b_1" value="학원 없이 자율 학습 중이었다 (독학재수·반수 자율 등)"> <span>학원 없이 자율 학습 중이었다 (독학재수·반수 자율 등)</span></label>
+        <label><input type="checkbox" name="q9b_1" value="시대인재가 아닌 다른 학원을 다니고 있었다"> <span>시대인재가 아닌 다른 학원을 다니고 있었다</span></label>
+        <label><input type="checkbox" name="q9b_1" value="__other__" data-other="q9b_1_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q9b_1_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q9b-2. 구매한 콘텐츠 활용 경험에 가까운 것을 모두 골라주세요.<span class="required">*</span></label>
+      <div class="options">
+        <label><input type="checkbox" name="q9b_2" value="산 시기에 맞춰 잘 풀었다 (별 문제 없었음)"> <span>산 시기에 맞춰 잘 풀었다 (별 문제 없었음)</span></label>
+        <label><input type="checkbox" name="q9b_2" value="사놓고 못 풀어서 그냥 넘어간 게 있다"> <span>사놓고 못 풀어서 그냥 넘어간 게 있다</span></label>
+        <label><input type="checkbox" name="q9b_2" value="이미 잘 아는 부분이라 풀어도 별 도움이 안 됐다"> <span>이미 잘 아는 부분이라 풀어도 별 도움이 안 됐다</span></label>
+        <label><input type="checkbox" name="q9b_2" value="아직 어려운 부분이라 풀기 부담돼서 미뤄뒀다"> <span>아직 어려운 부분이라 풀기 부담돼서 미뤄뒀다</span></label>
+        <label><input type="checkbox" name="q9b_2" value="꼭 필요한 순간(모의고사 직전, 수능 직전)에 살 만한 게 없었다"> <span>꼭 필요한 순간(모의고사 직전, 수능 직전)에 살 만한 게 없었다</span></label>
+        <label><input type="checkbox" name="q9b_2" value="매달 새 회차가 나올 때마다 사서 그때그때 풀어서 문제없었다"> <span>매달 새 회차가 나올 때마다 사서 그때그때 풀어서 문제없었다</span></label>
+        <label><input type="checkbox" name="q9b_2" value="__other__" data-other="q9b_2_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q9b_2_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q9b-3. (선택) 위 경험을 한 줄로 풀어주실 수 있다면 부탁드립니다.<span class="optional">— 비워두셔도 됩니다</span></label>
+      <textarea name="q9b_3" placeholder="예) 시즌 끝 한 달 전에 PACK 샀는데, 학원 진도가 이미 지나가서 30%만 풀었음"></textarea>
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q10b. 아래 같은 콘텐츠가 더 있었다면, 시대인재C에서 더 자주 구매하셨을 것 같은 것을 모두 골라주세요. (답하기 어려우시면 <strong>수학 과목 기준</strong>으로)<span class="required">*</span></label>
+      <div class="options">
+        <label><input type="checkbox" name="q10b" value="전국 모의평가 (= 서바이벌 프로, 월 단위 전국 모의고사, 성적표 제공)"> <span><strong>전국 모의평가</strong> (= 서바이벌 프로, 월 단위 전국 모의고사, 성적표 제공)</span></label>
+        <label><input type="checkbox" name="q10b" value="수능 실전 모의고사 패키지 (= 서바이벌 모의고사)"> <span><strong>수능 실전 모의고사 패키지</strong> (= 서바이벌 모의고사)</span></label>
+        <label><input type="checkbox" name="q10b" value="수능 직전 최종점검 PACK (= 6/9 모평 반영한 최종 파이널 모의고사 패키지)"> <span><strong>수능 직전 최종점검 PACK</strong> (= 6/9 모평 반영한 최종 파이널 모의고사 패키지)</span></label>
+        <label><input type="checkbox" name="q10b" value="시대인재 선생님 제작 모의고사 (단과/출강 선생님 출제)"> <span><strong>시대인재 선생님 제작 모의고사</strong> (단과/출강 선생님 출제)</span></label>
+        <label><input type="checkbox" name="q10b" value="수능 기출 재해석 교재 (= 시대인재 기출 문제집)"> <span><strong>수능 기출 재해석 교재</strong> (= 시대인재 기출 문제집)</span></label>
+        <label><input type="checkbox" name="q10b" value="브릿지 모의고사 (= 중상~상 난이도, 시간 관리 전략용 테마 모의고사)"> <span><strong>브릿지 모의고사</strong> (= 중상~상 난이도, 시간 관리 전략용 테마 모의고사)</span></label>
+        <label><input type="checkbox" name="q10b" value="트러스 모의고사 (= 쉬운 4점·어려운 3점 정리용 테마 모의고사)"> <span><strong>트러스 모의고사</strong> (= 쉬운 4점·어려운 3점 정리용 테마 모의고사)</span></label>
+        <label><input type="checkbox" name="q10b" value="시대인재 선생님 약점 보완 교재 (= 강은양 선생님 리비에스 등)"> <span><strong>시대인재 선생님 약점 보완 교재</strong> (= 강은양 선생님 리비에스 등)</span></label>
+        <label><input type="checkbox" name="q10b" value="수능 파이널 압축 교재 (6/9 모평 경향 반영해서 반드시 봐야 할 기출문제·변형문제·함정 유도 개념 등만 정리)"> <span><strong>수능 파이널 압축 교재</strong> (6/9 모평 경향 반영해서 반드시 봐야 할 기출문제·변형문제·함정 유도 개념 등만 정리)</span></label>
+        <label><input type="checkbox" name="q10b" value="합격생 학습 루틴 자료집"> <span><strong>합격생 학습 루틴 자료집</strong></span></label>
+        <label><input type="checkbox" name="q10b" value="약점만 모은 추가 문제 + 복습자료 (전국 모의고사 응시 결과를 반영)"> <span><strong>약점만 모은 추가 문제 + 복습자료</strong> (전국 모의고사 응시 결과를 반영)</span></label>
+        <label><input type="checkbox" name="q10b" value="오답·개념 해설 영상"> <span><strong>오답·개념 해설 영상</strong></span></label>
+        <label><input type="checkbox" name="q10b" value="이미 구매했던 시리즈의 다른 과목을 한 번에 묶은 패키지"> <span><strong>이미 구매했던 시리즈의 다른 과목을 한 번에 묶은 패키지</strong></span></label>
+        <label><input type="checkbox" name="q10b" value="이미 구매했던 시리즈의 추가 회차 (예: 월별 추가 회차)"> <span><strong>이미 구매했던 시리즈의 추가 회차</strong> (예: 월별 추가 회차)</span></label>
+        <label><input type="checkbox" name="q10b" value="__other__" data-other="q10b_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q10b_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q10b-2. (선택) 자주 살 것 같은 순서대로 <strong>1~3개</strong>만 적어주세요.<span class="optional">— 비워두셔도 됩니다</span></label>
+      <textarea name="q10b_2" placeholder="예) 1) 전국모의평가 2) 수능 D-30 압축본 3) 모의고사 직후 약점 복습 자료"></textarea>
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q11b. 시대인재C에 이런 서비스/혜택이 있었다면 더 자주 구매하셨을 것 같은 것을 모두 골라주세요.<span class="required">*</span></label>
+      <div class="options">
+        <label><input type="checkbox" name="q11b" value="재구매 시 자동 할인 (예: 2번째부터 20% 할인)"> <span>재구매 시 자동 할인 (예: 2번째부터 20% 할인)</span></label>
+        <label><input type="checkbox" name="q11b" value="시즌권/묶음권(한 시즌 분량을 미리 사두는 상품)"> <span>시즌권/묶음권(한 시즌 분량을 미리 사두는 상품)</span></label>
+        <label><input type="checkbox" name="q11b" value="같은 시리즈 여러 과목·여러 회차를 묶은 패키지/세트 옵션"> <span>같은 시리즈 여러 과목·여러 회차를 묶은 패키지/세트 옵션</span></label>
+        <label><input type="checkbox" name="q11b" value="학원 진도에 맞춰 자동 추천되는 상품"> <span>학원 진도에 맞춰 자동 추천되는 상품</span></label>
+        <label><input type="checkbox" name="q11b" value="내 성적·등급 기반 맞춤 추천"> <span>내 성적·등급 기반 맞춤 추천</span></label>
+        <label><input type="checkbox" name="q11b" value="응시자 등급 분포·점수 통계 제공"> <span>응시자 등급 분포·점수 통계 제공</span></label>
+        <label><input type="checkbox" name="q11b" value="연계 인강/강의와 함께 묶어서 파는 번들 상품"> <span>연계 인강/강의와 함께 묶어서 파는 번들 상품</span></label>
+        <label><input type="checkbox" name="q11b" value="강사에게 직접 질문·답변을 받을 수 있는 기능"> <span>강사에게 직접 질문·답변을 받을 수 있는 기능</span></label>
+        <label><input type="checkbox" name="q11b" value="불만족 시 환불 보장"> <span>불만족 시 환불 보장</span></label>
+        <label><input type="checkbox" name="q11b" value="__other__" data-other="q11b_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q11b_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q11b-2. (선택) 효과가 클 것 같은 순서대로 <strong>1~3개</strong>만 적어주세요.<span class="optional">— 비워두셔도 됩니다</span></label>
+      <textarea name="q11b_2" placeholder="예) 1) 재구매 시 자동 할인 2) 시즌권/묶음권 3) 환불 보장"></textarea>
+    </div>
+  </section>
+
+  <!-- Section 4: 공통 사이트 보기 -->
+  <section data-section="4">
+    <h2>4. 시대인재C "지금" 사이트 보기</h2>
+    <div class="q-note">
+      여기부터는 현재 시대인재C 사이트를 보고 느낀 점을 묻습니다.<br>
+      오늘 처음 보시는 분도, 오랜만에 보시는 분도 모두 괜찮습니다.
+    </div>
+    <div class="ref-link">
+      📎 참고 페이지 (가능한 만큼만 열어보세요)<br>
+      • 홈 — <a href="https://www.sdijc.com/main/" target="_blank" rel="noopener">https://www.sdijc.com/main/</a><br>
+      • 서바이벌 프로 — <a href="https://www.sdijc.com/main/survival-pro/products" target="_blank" rel="noopener">https://www.sdijc.com/main/survival-pro/products</a><br>
+      • 서바이벌 콘텐츠 — <a href="https://www.sdijc.com/main/survival-contents" target="_blank" rel="noopener">https://www.sdijc.com/main/survival-contents</a><br>
+      • 서바이벌 콘텐츠 상세 — <a href="https://www.sdijc.com/main/survival-contents/products/survival-exam" target="_blank" rel="noopener">https://www.sdijc.com/main/survival-contents/products/survival-exam</a><br>
+      <small style="color:var(--muted);">※ 모바일에서 아래 스크린샷이 작게 보일 수 있으니, 가능하면 위 링크로 직접 열어보시는 것을 권장합니다.</small>
+    </div>
+    <details style="margin: 8px 0 14px;">
+      <summary style="cursor:pointer; font-size:13px; color:var(--primary);">📷 참고 스크린샷 4종 펼치기 (모바일에서는 작게 보일 수 있음)</summary>
+      <div style="margin-top:10px;">
+        <p style="margin:14px 0 4px; font-size:13px; font-weight:600;">1) 서바이벌 프로 전국 모의고사 상세</p>
+        <img src="서바이벌프로전국모의고사_상세.png" alt="서바이벌 프로 전국 모의고사 상세" style="max-width:100%; height:auto; border:1px solid var(--border); border-radius:6px;">
+        <p style="margin:14px 0 4px; font-size:13px; font-weight:600;">2) 서바이벌 모의고사 상세</p>
+        <img src="서바이벌모의고사_상세.png" alt="서바이벌 모의고사 상세" style="max-width:100%; height:auto; border:1px solid var(--border); border-radius:6px;">
+        <p style="margin:14px 0 4px; font-size:13px; font-weight:600;">3) 서바이벌 커리큘럼</p>
+        <img src="서바이벌커리큘럼.png" alt="서바이벌 커리큘럼" style="max-width:100%; height:auto; border:1px solid var(--border); border-radius:6px;">
+        <p style="margin:14px 0 4px; font-size:13px; font-weight:600;">4) 수능기출문제집 상세</p>
+        <img src="수능기출문제집_상세.png" alt="수능기출문제집 상세" style="max-width:100%; height:auto; border:1px solid var(--border); border-radius:6px;">
+      </div>
+    </details>
+
+    <div class="question">
+      <label class="q-label">Q13. 사이트(또는 스크린샷)를 3~10초 정도 본 첫인상을 그대로 적어주세요.<span class="required">*</span></label>
+      <textarea name="q13" placeholder="예) 뭘 파는 사이트인지 첫 화면만으로는 잘 모르겠다" required></textarea>
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q14. 사이트(또는 스크린샷)를 보면서 조금이라도 불편했다/아쉬웠다고 느낀 항목을 모두 골라주세요.<span class="required">*</span></label>
+      <div class="options">
+        <label><input type="checkbox" name="q14" value="글이 잘 안 읽힌다 (글자 크기, 줄 간격, 문구가 빽빽함 등)"> <span>글이 잘 안 읽힌다 (글자 크기, 줄 간격, 문구가 빽빽함 등)</span></label>
+        <label><input type="checkbox" name="q14" value="상품 종류/이름이 잘 구분되지 않는다 (서바이벌 프로·서바이벌 모의고사 등)"> <span>상품 종류/이름이 잘 구분되지 않는다 (서바이벌 프로·서바이벌 모의고사 등)</span></label>
+        <label><input type="checkbox" name="q14" value="어디서 뭘 사야 할지 모르겠다 (메뉴, 카테고리, 추천 위치 등)"> <span>어디서 뭘 사야 할지 모르겠다 (메뉴, 카테고리, 추천 위치 등)</span></label>
+        <label><input type="checkbox" name="q14" value="같은 시리즈 안의 다른 회차/과목이 잘 보이지 않는다"> <span>같은 시리즈 안의 다른 회차/과목이 잘 보이지 않는다</span></label>
+        <label><input type="checkbox" name="q14" value="신뢰감이 잘 안 느껴진다 (후기, 평점, 합격 사례 등)"> <span>신뢰감이 잘 안 느껴진다 (후기, 평점, 합격 사례 등)</span></label>
+        <label><input type="checkbox" name="q14" value="기능적으로 불편했다 (페이지 로딩, 로그인, 결제 등)"> <span>기능적으로 불편했다 (페이지 로딩, 로그인, 결제 등)</span></label>
+        <label><input type="checkbox" name="q14" value="모바일에서 사용하기 불편하다 (PC보다 특히 그렇다고 느낀 경우)"> <span>모바일에서 사용하기 불편하다 (PC보다 특히 그렇다고 느낀 경우)</span></label>
+        <label><input type="checkbox" name="q14" value="살지 말지 결정하는 데 필요한 정보가 부족하다 (가격, 샘플, 후기 등)"> <span>살지 말지 결정하는 데 필요한 정보가 부족하다 (가격, 샘플, 후기 등)</span></label>
+        <label><input type="checkbox" name="q14" value="딱히 불편했던 점은 기억나지 않는다"> <span>딱히 불편했던 점은 기억나지 않는다</span></label>
+      </div>
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q14-2. (선택) 위에서 고르신 것 중, 가장 크게 느꼈던 한 가지를 구체적으로 적어주세요.<span class="optional">— 비워두셔도 됩니다</span></label>
+      <div class="q-guide">형식: <code>[Q14에서 고른 항목] — 구체적 상황</code></div>
+      <textarea name="q14_2" placeholder="예) 상품 종류/이름이 잘 구분되지 않는다 — 모의고사 목록에서 서바이벌 프로/서바이벌 모의고사가 섞여 있어서 구분이 안 됐음"></textarea>
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q15. 시대인재C에서 파는 상품들에 대해 어느 정도 알고 계신가요?<span class="required">*</span></label>
+      <div class="matrix-options-legend">
+        <div>① 잘 알고 있다</div>
+        <div>② 대충 알지만, 사이트에서는 구분이 잘 안 된다</div>
+        <div>③ 잘 모른다 / 헷갈린다</div>
+        <div>④ 처음 들어본다</div>
+      </div>
+      <table class="matrix-table">
+        <thead>
+          <tr><th>항목</th><th>①</th><th>②</th><th>③</th><th>④</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              1) <strong>서바이벌 프로</strong>와 <strong>서바이벌 모의고사</strong>가 서로 다른 상품임을 알고 있다.
+              <small style="display:block; color:var(--muted); margin-top:4px; font-weight:400;">
+                (참고: 서바이벌 프로 = 월 1회 전과목 전국 시행 모의고사(현장/온라인 응시 &amp; 성적표 제공) / 서바이벌 모의고사 = 과목별 모의고사(구매 시 배송, 성적표 없음))
+              </small>
+            </td>
+            <td><input type="radio" name="q15_pro_vs_mogo" value="1" required></td>
+            <td><input type="radio" name="q15_pro_vs_mogo" value="2"></td>
+            <td><input type="radio" name="q15_pro_vs_mogo" value="3"></td>
+            <td><input type="radio" name="q15_pro_vs_mogo" value="4"></td>
+          </tr>
+          <tr>
+            <td>2) <strong>PACK 또는 Pass</strong>는 여러 과목/시리즈가 묶인 상품임을 알고 있다.</td>
+            <td><input type="radio" name="q15_pack_pass" value="1" required></td>
+            <td><input type="radio" name="q15_pack_pass" value="2"></td>
+            <td><input type="radio" name="q15_pack_pass" value="3"></td>
+            <td><input type="radio" name="q15_pack_pass" value="4"></td>
+          </tr>
+          <tr>
+            <td>3) <strong>브릿지 모의고사</strong>와 <strong>트러스 모의고사</strong>가 각각 어떻게 문제 구성/난이도가 다른지 알고 있다.</td>
+            <td><input type="radio" name="q15_bridge_vs_truss" value="1" required></td>
+            <td><input type="radio" name="q15_bridge_vs_truss" value="2"></td>
+            <td><input type="radio" name="q15_bridge_vs_truss" value="3"></td>
+            <td><input type="radio" name="q15_bridge_vs_truss" value="4"></td>
+          </tr>
+          <tr>
+            <td>
+              4) 과목별로 어떤 콘텐츠가 나오는지 알고 있다.
+              <small style="display:block; color:var(--muted); margin-top:4px; font-weight:400;">(예: 브릿지는 수학·사탐·과탐만 나오는 것을 안다)</small>
+            </td>
+            <td><input type="radio" name="q15_subject_lineup" value="1" required></td>
+            <td><input type="radio" name="q15_subject_lineup" value="2"></td>
+            <td><input type="radio" name="q15_subject_lineup" value="3"></td>
+            <td><input type="radio" name="q15_subject_lineup" value="4"></td>
+          </tr>
+          <tr>
+            <td>5) <strong>C단독</strong>은 시대인재C에서만 제공되는 모의고사, <strong>학원용</strong>은 학원에서 푸는 것과 동일한 모의고사임을 알고 있다.</td>
+            <td><input type="radio" name="q15_c_vs_academy" value="1" required></td>
+            <td><input type="radio" name="q15_c_vs_academy" value="2"></td>
+            <td><input type="radio" name="q15_c_vs_academy" value="3"></td>
+            <td><input type="radio" name="q15_c_vs_academy" value="4"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q15-2. (선택) ②·③·④로 답한 항목이 있다면, 왜 구분이 어려웠는지 가장 가까운 것을 골라주세요.<span class="optional">— 비워두셔도 됩니다</span></label>
+      <div class="options">
+        <label><input type="checkbox" name="q15_2" value="상품 이름이 비슷해서 헷갈렸다"> <span>상품 이름이 비슷해서 헷갈렸다</span></label>
+        <label><input type="checkbox" name="q15_2" value="사이트 설명만으로는 차이가 잘 안 보였다"> <span>사이트 설명만으로는 차이가 잘 안 보였다</span></label>
+        <label><input type="checkbox" name="q15_2" value="두 상품 모두 처음 들어봐서 차이를 알 길이 없었다"> <span>두 상품 모두 처음 들어봐서 차이를 알 길이 없었다</span></label>
+        <label><input type="checkbox" name="q15_2" value="학원에서도 따로 설명을 안 해줬다"> <span>학원에서도 따로 설명을 안 해줬다</span></label>
+        <label><input type="checkbox" name="q15_2" value="__other__" data-other="q15_2_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q15_2_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q15-2-2. (선택) 한 줄로 보충 설명을 적어주실 수 있다면 부탁드립니다.<span class="optional">— 비워두셔도 됩니다</span></label>
+      <textarea name="q15_2_2" placeholder="예) 브릿지와 트러스 이름이 비슷해서 어떤 약점용인지 헷갈렸음"></textarea>
+    </div>
+  </section>
+
+  <!-- Section 5: 묶음/시즌권 -->
+  <section data-section="5">
+    <h2>5. 상품 묶음·시즌권에 대한 생각</h2>
+
+    <div class="question">
+      <label class="q-label">Q16. 앞으로 시대인재C에서 상품을 산다면, 어떤 형태가 가장 끌리세요?<span class="required">*</span></label>
+      <div class="options" data-radio="q16">
+        <label><input type="radio" name="q16" value="여러 과목의 여러 시리즈가 묶인 상품 (예: 수학 + 생1 + 지1 서바이벌 모의고사 & 브릿지 전 회차)" required> <span><strong>여러 과목의 여러 시리즈가 묶인 상품</strong><br>(예: 수학 + 생1 + 지1 서바이벌 모의고사 &amp; 브릿지 전 회차가 묶인 상품)</span></label>
+        <label><input type="radio" name="q16" value="한 과목의 여러 시리즈가 묶인 상품 (예: 수학 서바이벌 모의고사+트러스+브릿지)"> <span><strong>한 과목의 여러 시리즈가 묶인 상품</strong><br>(예: 수학 한 과목에 대해 서바이벌 모의고사 + 트러스 + 브릿지 모의고사가 모두 묶인 상품)</span></label>
+        <label><input type="radio" name="q16" value="여러 과목이 한 번에 묶인 PACK (예: 서바이벌 모의고사 국어+사탐 전 회차)"> <span><strong>여러 과목이 한 번에 묶인 PACK</strong><br>(예: 서바이벌 모의고사 국어 + 사탐 전 회차가 묶인 상품)</span></label>
+        <label><input type="radio" name="q16" value="묶음 말고, 단품으로 한 회차씩 (예: 수학 서바이벌 모의고사 1회차)"> <span><strong>묶음 말고, 단품으로 한 회차씩</strong><br>(예: 수학 서바이벌 모의고사 1회차)</span></label>
+        <label><input type="radio" name="q16" value="__other__" data-other="q16_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q16_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q16-2. (선택) 그 선택의 이유를 골라주세요. (복수 선택 가능)<span class="optional">— 비워두셔도 됩니다</span></label>
+      <div class="options">
+        <label><input type="checkbox" name="q16_2" value="과목별로 필요한 콘텐츠가 달라서 과목 단위로 묶이는 게 좋다"> <span>과목별로 필요한 콘텐츠가 달라서 과목 단위로 묶이는 게 좋다</span></label>
+        <label><input type="checkbox" name="q16_2" value="결제·구매 횟수가 줄어드는 게 편하다"> <span>결제·구매 횟수가 줄어드는 게 편하다</span></label>
+        <label><input type="checkbox" name="q16_2" value="묶음이면 보통 가격이 싸서 이득이다"> <span>묶음이면 보통 가격이 싸서 이득이다</span></label>
+        <label><input type="checkbox" name="q16_2" value="한 번에 많이 사면 다 못 풀까봐 단품이 낫다"> <span>한 번에 많이 사면 다 못 풀까봐 단품이 낫다</span></label>
+        <label><input type="checkbox" name="q16_2" value="그때그때 필요한 것만 사는 스타일이라 단품이 편하다"> <span>그때그때 필요한 것만 사는 스타일이라 단품이 편하다</span></label>
+        <label><input type="checkbox" name="q16_2" value="__other__" data-other="q16_2_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q16_2_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q17. 시대인재C 콘텐츠를 시즌 시작 전이나 출시 전에 미리 묶음으로 사두는 것(예약 구매)에 관심이 있으신가요?<span class="required">*</span></label>
+      <div class="options" data-radio="q17">
+        <label><input type="radio" name="q17" value="매우 관심 있다 (출시 전이라도 미리 살 의향이 분명히 있다)" required> <span>매우 관심 있다 (출시 전이라도 미리 살 의향이 분명히 있다)</span></label>
+        <label><input type="radio" name="q17" value="조건에 따라 관심 있다 (할인·환불 보장 등 조건이 맞으면)"> <span>조건에 따라 관심 있다 (할인·환불 보장 등 조건이 맞으면)</span></label>
+        <label><input type="radio" name="q17" value="관심 없다 — 필요한 때에만 그때그때 사는 편이다"> <span>관심 없다 — 필요한 때에만 그때그때 사는 편이다</span></label>
+        <label><input type="radio" name="q17" value="잘 모르겠다"> <span>잘 모르겠다</span></label>
+      </div>
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q17-2. (선택) 위 선택의 이유 / 어떤 조건이면 미리 살지를 골라주세요. (복수 선택 가능)<span class="optional">— 비워두셔도 됩니다</span></label>
+      <div class="options">
+        <label><input type="checkbox" name="q17_2" value="미리 사두면 일정에 맞춰 풀 수 있어 좋다"> <span>미리 사두면 일정에 맞춰 풀 수 있어 좋다</span></label>
+        <label><input type="checkbox" name="q17_2" value="시즌 시작 전 할인이 크면 살 의향이 있다 (예: 30% 이상)"> <span>시즌 시작 전 할인이 크면 살 의향이 있다 (예: 30% 이상)</span></label>
+        <label><input type="checkbox" name="q17_2" value="환불 보장이 있다면 살 의향이 있다"> <span>환불 보장이 있다면 살 의향이 있다</span></label>
+        <label><input type="checkbox" name="q17_2" value="미리 사면 안 풀고 묵힐까봐 부담된다"> <span>미리 사면 안 풀고 묵힐까봐 부담된다</span></label>
+        <label><input type="checkbox" name="q17_2" value="그때그때 학습 흐름이 바뀌어서 미리 사기 어렵다"> <span>그때그때 학습 흐름이 바뀌어서 미리 사기 어렵다</span></label>
+        <label><input type="checkbox" name="q17_2" value="예약 구매 자체가 생소해서 잘 모르겠다"> <span>예약 구매 자체가 생소해서 잘 모르겠다</span></label>
+        <label><input type="checkbox" name="q17_2" value="__other__" data-other="q17_2_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q17_2_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q18. 시대인재C 콘텐츠 묶음을 정기 구독(월 자동결제)하는 상품에 관심이 있으신가요?<span class="required">*</span></label>
+      <div class="options" data-radio="q18">
+        <label><input type="radio" name="q18" value="매우 관심 있다 (월 자동결제 의향이 분명히 있다)" required> <span>매우 관심 있다 (월 자동결제 의향이 분명히 있다)</span></label>
+        <label><input type="radio" name="q18" value="조건에 따라 관심 있다 (할인·해지 자유·구성 유연성 등 조건이 맞으면)"> <span>조건에 따라 관심 있다 (할인·해지 자유·구성 유연성 등 조건이 맞으면)</span></label>
+        <label><input type="radio" name="q18" value="관심 없다 — 정기 결제는 부담스럽다"> <span>관심 없다 — 정기 결제는 부담스럽다</span></label>
+        <label><input type="radio" name="q18" value="잘 모르겠다"> <span>잘 모르겠다</span></label>
+        <label><input type="radio" name="q18" value="__other__" data-other="q18_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q18_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q18-2. (선택) 위 선택의 이유 / 어떤 조건이면 정기 구독할지를 골라주세요. (복수 선택 가능)<span class="optional">— 비워두셔도 됩니다</span></label>
+      <div class="options">
+        <label><input type="checkbox" name="q18_2" value="매달 새 회차를 자동으로 받을 수 있으면 편하다"> <span>매달 새 회차를 자동으로 받을 수 있으면 편하다</span></label>
+        <label><input type="checkbox" name="q18_2" value="정기 구독 할인이 크면 살 의향이 있다 (예: 20% 이상)"> <span>정기 구독 할인이 크면 살 의향이 있다 (예: 20% 이상)</span></label>
+        <label><input type="checkbox" name="q18_2" value="언제든 해지·일시정지가 가능해야 한다"> <span>언제든 해지·일시정지가 가능해야 한다</span></label>
+        <label><input type="checkbox" name="q18_2" value="구성(과목·시리즈)을 내가 직접 고를 수 있어야 한다"> <span>구성(과목·시리즈)을 내가 직접 고를 수 있어야 한다</span></label>
+        <label><input type="checkbox" name="q18_2" value="안 풀고 결제만 빠져나갈까봐 부담된다"> <span>안 풀고 결제만 빠져나갈까봐 부담된다</span></label>
+        <label><input type="checkbox" name="q18_2" value="정기 구독 자체가 생소해서 잘 모르겠다"> <span>정기 구독 자체가 생소해서 잘 모르겠다</span></label>
+        <label><input type="checkbox" name="q18_2" value="__other__" data-other="q18_2_other"> <span>그 외 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q18_2_other" placeholder="직접 입력">
+    </div>
+  </section>
+
+  <!-- Section 6: 추가 질문 -->
+  <section data-section="6">
+    <h2>6. 추가 질문</h2>
+
+    <div class="question">
+      <label class="q-label">Q19. 시대인재C에서 더 많이 또는 아예 구매하지 않은 가장 큰 이유를 하나만 고른다면?<span class="required">*</span></label>
+      <div class="options" data-radio="q19">
+        <label><input type="radio" name="q19" value="가격이 부담스러웠다" required> <span>가격이 부담스러웠다</span></label>
+        <label><input type="radio" name="q19" value="학원 또는 다른 사이트/강의에서 비슷한 콘텐츠를 이미 받고 있어서"> <span>학원 또는 다른 사이트/강의에서 비슷한 콘텐츠를 이미 받고 있어서</span></label>
+        <label><input type="radio" name="q19" value="어떤 상품을 골라야 할지 모르겠어서 (구성이 복잡하거나 설명이 어려워서)"> <span>어떤 상품을 골라야 할지 모르겠어서 (구성이 복잡하거나 설명이 어려워서)</span></label>
+        <label><input type="radio" name="q19" value="사이트가 불편해서 결제까지 가지 못했다"> <span>사이트가 불편해서 결제까지 가지 못했다</span></label>
+        <label><input type="radio" name="q19" value="필요성을 못 느꼈다 (학원/기존 자료만으로 충분하다고 느낌)"> <span>필요성을 못 느꼈다 (학원/기존 자료만으로 충분하다고 느낌)</span></label>
+        <label><input type="radio" name="q19" value="시대인재C에서 무엇을 파는지, 무엇이 강점인지 잘 모르겠다"> <span>시대인재C에서 무엇을 파는지, 무엇이 강점인지 잘 모르겠다</span></label>
+        <label><input type="radio" name="q19" value="__other__" data-other="q19_other"> <span>기타 (직접 입력)</span></label>
+      </div>
+      <input type="text" class="other-input hidden" name="q19_other" placeholder="직접 입력">
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q20. 시대인재C에서 가장 가치 있다고 생각하는 요소는 무엇인가요? (우선순위 1~3위)<span class="required">*</span></label>
+      <div class="q-guide">가장 가치 있다고 생각하는 순서로 1위, 2위, 3위를 골라주세요. 1개나 2개만 골라도 괜찮습니다. (같은 순위는 한 행에만 둘 수 있어요 — 다른 행에서 같은 순위를 누르면 이전 선택은 자동 해제됩니다)</div>
+      <table class="matrix-table" id="q20-table">
+        <thead>
+          <tr><th>요소</th><th>1위</th><th>2위</th><th>3위</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>시대인재 강사·콘텐츠 퀄리티 (강사가 직접 만든 모의고사·교재)</td>
+            <td><input type="radio" name="q20_quality" value="1"></td>
+            <td><input type="radio" name="q20_quality" value="2"></td>
+            <td><input type="radio" name="q20_quality" value="3"></td>
+          </tr>
+          <tr>
+            <td>학원 콘텐츠와의 연계성 (학원 진도·자료와 맞물려 가는 콘텐츠)</td>
+            <td><input type="radio" name="q20_link" value="1"></td>
+            <td><input type="radio" name="q20_link" value="2"></td>
+            <td><input type="radio" name="q20_link" value="3"></td>
+          </tr>
+          <tr>
+            <td>전국 모의평가의 응시·등급·성적 정보 (서바이벌 프로 등)</td>
+            <td><input type="radio" name="q20_grade" value="1"></td>
+            <td><input type="radio" name="q20_grade" value="2"></td>
+            <td><input type="radio" name="q20_grade" value="3"></td>
+          </tr>
+          <tr>
+            <td>약점 보완에 특화된 콘텐츠 (브릿지·트러스 등 테마형)</td>
+            <td><input type="radio" name="q20_weakness" value="1"></td>
+            <td><input type="radio" name="q20_weakness" value="2"></td>
+            <td><input type="radio" name="q20_weakness" value="3"></td>
+          </tr>
+          <tr>
+            <td>C단독 콘텐츠 (시대인재C에서만 볼 수 있는)</td>
+            <td><input type="radio" name="q20_csolo" value="1"></td>
+            <td><input type="radio" name="q20_csolo" value="2"></td>
+            <td><input type="radio" name="q20_csolo" value="3"></td>
+          </tr>
+          <tr>
+            <td>시기에 맞는 적시성 (모의고사·수능 직전 등 시즌별 콘텐츠)</td>
+            <td><input type="radio" name="q20_timing" value="1"></td>
+            <td><input type="radio" name="q20_timing" value="2"></td>
+            <td><input type="radio" name="q20_timing" value="3"></td>
+          </tr>
+          <tr>
+            <td>시대인재 출강 선생님의 강의/풀이 영상 접근</td>
+            <td><input type="radio" name="q20_video" value="1"></td>
+            <td><input type="radio" name="q20_video" value="2"></td>
+            <td><input type="radio" name="q20_video" value="3"></td>
+          </tr>
+          <tr>
+            <td>비슷한 실력의 합격 선배 학습 사례/노하우</td>
+            <td><input type="radio" name="q20_alumni" value="1"></td>
+            <td><input type="radio" name="q20_alumni" value="2"></td>
+            <td><input type="radio" name="q20_alumni" value="3"></td>
+          </tr>
+          <tr>
+            <td>온라인 서점처럼 다양한 콘텐츠를 한 눈에 둘러보며 발견하는 경험</td>
+            <td><input type="radio" name="q20_discover" value="1"></td>
+            <td><input type="radio" name="q20_discover" value="2"></td>
+            <td><input type="radio" name="q20_discover" value="3"></td>
+          </tr>
+          <tr>
+            <td>수능 D-100, D-50 등 시기별 학습 전략/로드맵 가이드</td>
+            <td><input type="radio" name="q20_roadmap" value="1"></td>
+            <td><input type="radio" name="q20_roadmap" value="2"></td>
+            <td><input type="radio" name="q20_roadmap" value="3"></td>
+          </tr>
+          <tr>
+            <td>가격·할인 혜택</td>
+            <td><input type="radio" name="q20_price" value="1"></td>
+            <td><input type="radio" name="q20_price" value="2"></td>
+            <td><input type="radio" name="q20_price" value="3"></td>
+          </tr>
+          <tr>
+            <td>학원생 한정 혜택</td>
+            <td><input type="radio" name="q20_academy_benefit" value="1"></td>
+            <td><input type="radio" name="q20_academy_benefit" value="2"></td>
+            <td><input type="radio" name="q20_academy_benefit" value="3"></td>
+          </tr>
+          <tr>
+            <td>그 외 <input type="text" name="q20_other_text" placeholder="직접 입력" style="font-size:12px; padding:4px 6px; width:60%;"></td>
+            <td><input type="radio" name="q20_other" value="1"></td>
+            <td><input type="radio" name="q20_other" value="2"></td>
+            <td><input type="radio" name="q20_other" value="3"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div id="q20-error" class="error-msg hidden">동일 순위(1·2·3)는 한 번만 선택할 수 있습니다.</div>
+    </div>
+
+    <div class="question">
+      <label class="q-label">Q20-2. (선택) 1위로 고르신 이유를 한 줄로 적어주셔도 좋습니다.<span class="optional">— 비워두셔도 됩니다</span></label>
+      <textarea name="q20_2" placeholder="예) 시대인재 강사 콘텐츠 — 강사 풀이 흐름이 가장 신뢰가 가서"></textarea>
+    </div>
+  </section>
+
+  <!-- Section 7: 마무리 -->
+  <section data-section="7">
+    <h2>7. 마무리</h2>
+    <div class="question">
+      <label class="q-label">Q21. 시대인재C 사이트나 콘텐츠에 대해 더 하고 싶은 말씀이 있다면 자유롭게 적어주세요.<span class="optional">— 비워두셔도 됩니다</span></label>
+      <textarea name="q21" rows="4"></textarea>
+    </div>
+  </section>
+
+  <div id="form-error" class="error-msg hidden"></div>
+  <div id="form-success" class="success-msg hidden">
+    응답이 정상적으로 제출되었습니다. 소중한 의견 감사합니다.
+  </div>
+
+  <button type="submit" class="submit-btn" id="submit-btn">제출하기</button>
+
+</form>
+</div>
+
+<script>
+// ============ CONFIG ============
+// Apps Script Web App URL을 여기에 입력하세요.
+// 미설정 시 CSV로 자동 다운로드 (fallback)
+// Apps Script Web App URL. 미설정("") 이면 CSV 로컬 다운로드 fallback.
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxbSjKxC9-FEywRzplMdlAAf5DtfnblOcCngI_aXuqeuYm2PuxkCetsdtJ9HadLyBNO/exec";
+
+// ============ Branching ============
+const q5Radios = document.querySelectorAll('input[name="q5"]');
+const buyerBlock = document.getElementById('buyer-block');
+const nonBuyerBlock = document.getElementById('non-buyer-block');
+const q6Block = document.getElementById('q6-block');
+
+function setRequired(scope, required) {
+  scope.querySelectorAll('input, textarea').forEach(el => {
+    if (el.dataset.origRequired === undefined) {
+      el.dataset.origRequired = el.required ? '1' : '0';
+    }
+    if (required) {
+      el.required = el.dataset.origRequired === '1';
+    } else {
+      el.required = false;
+    }
+  });
+}
+
+function applyBranch() {
+  const q5 = document.querySelector('input[name="q5"]:checked');
+  if (!q5) return;
+  const val = q5.value;
+
+  if (val === '시대인재C 사이트 자체가 처음입니다') {
+    q6Block.classList.add('hidden');
+    setRequired(q6Block, false);
+    buyerBlock.classList.add('hidden');
+    setRequired(buyerBlock, false);
+    nonBuyerBlock.classList.add('hidden');
+    setRequired(nonBuyerBlock, false);
+  } else if (val === '아니요, 사이트는 봤지만 구매하지 않았습니다') {
+    q6Block.classList.remove('hidden');
+    setRequired(q6Block, true);
+    buyerBlock.classList.add('hidden');
+    setRequired(buyerBlock, false);
+    nonBuyerBlock.classList.remove('hidden');
+    setRequired(nonBuyerBlock, true);
+  } else {
+    // 구매자
+    q6Block.classList.remove('hidden');
+    setRequired(q6Block, true);
+    buyerBlock.classList.remove('hidden');
+    setRequired(buyerBlock, true);
+    nonBuyerBlock.classList.add('hidden');
+    setRequired(nonBuyerBlock, false);
+  }
+  updateProgress();
+}
+q5Radios.forEach(r => r.addEventListener('change', applyBranch));
+
+// ============ Other-input toggle ============
+document.querySelectorAll('input[data-other]').forEach(input => {
+  const otherName = input.dataset.other;
+  const otherEl = document.querySelector(`input[name="${otherName}"]`);
+  if (!otherEl) return;
+
+  input.addEventListener('change', () => {
+    if (input.type === 'radio') {
+      // hide all other-inputs in same radio group, show this one if checked
+      const groupName = input.name;
+      document.querySelectorAll(`input[name="${groupName}"]`).forEach(r => {
+        if (r.dataset.other) {
+          const o = document.querySelector(`input[name="${r.dataset.other}"]`);
+          if (o) o.classList.add('hidden');
+        }
+      });
+      if (input.checked) otherEl.classList.remove('hidden');
+    } else {
+      // checkbox
+      if (input.checked) otherEl.classList.remove('hidden');
+      else otherEl.classList.add('hidden');
+    }
+  });
+});
+
+// ============ Progress ============
+function updateProgress() {
+  const visibleSections = Array.from(document.querySelectorAll('section[data-section]'))
+    .filter(s => !s.classList.contains('hidden'));
+  const allInputs = [];
+  visibleSections.forEach(s => {
+    s.querySelectorAll('input[required], textarea[required]').forEach(el => {
+      const name = el.name;
+      if (!name) return;
+      if (!allInputs.find(x => x.name === name)) {
+        allInputs.push({ name, type: el.type });
+      }
+    });
+  });
+  let filled = 0;
+  allInputs.forEach(item => {
+    if (item.type === 'radio' || item.type === 'checkbox') {
+      if (document.querySelector(`input[name="${item.name}"]:checked`)) filled++;
+    } else {
+      const el = document.querySelector(`[name="${item.name}"]`);
+      if (el && el.value.trim()) filled++;
+    }
+  });
+  const pct = allInputs.length === 0 ? 0 : Math.round((filled / allInputs.length) * 100);
+  document.getElementById('progress').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = pct + '%';
+}
+document.getElementById('survey').addEventListener('input', updateProgress);
+document.getElementById('survey').addEventListener('change', updateProgress);
+
+// ============ Data collection ============
+function collectData() {
+  const form = document.getElementById('survey');
+  const data = { _timestamp: new Date().toISOString() };
+  const visibleSections = Array.from(document.querySelectorAll('section[data-section]'))
+    .filter(s => !s.classList.contains('hidden'));
+
+  // collect all named fields within visible sections
+  const fieldNames = new Set();
+  visibleSections.forEach(s => {
+    s.querySelectorAll('[name]').forEach(el => fieldNames.add(el.name));
+  });
+
+  fieldNames.forEach(name => {
+    const els = form.querySelectorAll(`[name="${name}"]`);
+    if (els.length === 0) return;
+    const first = els[0];
+    if (first.type === 'checkbox') {
+      const checked = Array.from(els).filter(e => e.checked).map(e => e.value);
+      // replace __other__ with actual other text
+      const otherInput = form.querySelector(`input[name="${name}_other"]`);
+      const result = checked.map(v => {
+        if (v === '__other__' && otherInput) return `[그 외] ${otherInput.value.trim()}`;
+        return v;
+      });
+      data[name] = result.join('; ');
+    } else if (first.type === 'radio') {
+      const checked = Array.from(els).find(e => e.checked);
+      if (checked) {
+        let v = checked.value;
+        if (v === '__other__') {
+          const otherInput = form.querySelector(`input[name="${name}_other"]`);
+          v = otherInput ? `[그 외] ${otherInput.value.trim()}` : '[그 외]';
+        }
+        data[name] = v;
+      } else {
+        data[name] = '';
+      }
+    } else {
+      // text / textarea — skip _other since they're embedded above
+      if (name.endsWith('_other')) return;
+      data[name] = first.value.trim();
+    }
+  });
+  return data;
+}
+
+// ============ Q20 rank uniqueness ============
+// 각 순위(1·2·3)는 전체 표에서 최대 1개 행만 가질 수 있음.
+// 다른 행에서 같은 순위를 누르면 이전 행의 그 순위는 자동 해제(move-the-rank UX).
+const q20Names = ['q20_quality','q20_link','q20_grade','q20_weakness','q20_csolo','q20_timing','q20_price','q20_academy_benefit','q20_video','q20_alumni','q20_discover','q20_roadmap','q20_other'];
+
+function enforceQ20RankUniqueness(changedInput) {
+  if (!changedInput.checked) return;
+  const targetValue = changedInput.value;
+  q20Names.forEach(n => {
+    if (n === changedInput.name) return;
+    const other = document.querySelector(`input[name="${n}"][value="${targetValue}"]`);
+    if (other && other.checked) other.checked = false;
+  });
+}
+
+function checkQ20Ranks() {
+  // UI에서 강제 해제하지만 방어적으로 한 번 더 확인
+  const used = {};
+  let dup = false;
+  q20Names.forEach(n => {
+    const checked = document.querySelector(`input[name="${n}"]:checked`);
+    if (checked) {
+      if (used[checked.value]) dup = true;
+      used[checked.value] = true;
+    }
+  });
+  const err = document.getElementById('q20-error');
+  if (dup) err.classList.remove('hidden');
+  else err.classList.add('hidden');
+  return !dup;
+}
+
+q20Names.forEach(n => {
+  document.querySelectorAll(`input[name="${n}"]`).forEach(el => {
+    el.addEventListener('change', () => {
+      enforceQ20RankUniqueness(el);
+      checkQ20Ranks();
+    });
+  });
+});
+
+// ============ Validation ============
+function validate() {
+  const form = document.getElementById('survey');
+  const visibleSections = Array.from(document.querySelectorAll('section[data-section]'))
+    .filter(s => !s.classList.contains('hidden'));
+
+  for (const section of visibleSections) {
+    const requireds = section.querySelectorAll('[required]');
+    for (const el of requireds) {
+      if (el.type === 'radio' || el.type === 'checkbox') {
+        const name = el.name;
+        if (!form.querySelector(`input[name="${name}"]:checked`)) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return `필수 항목이 빠졌습니다: ${name}`;
+        }
+      } else {
+        if (!el.value.trim()) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return `필수 항목이 빠졌습니다: ${el.name}`;
+        }
+      }
+    }
+  }
+  // Q4: at least one row checked
+  const q4checks = ['q4_dangwa','q4_live','q4_jaejong','q4_other'];
+  const anyQ4 = q4checks.some(n => form.querySelector(`input[name="${n}"]`)?.checked);
+  if (!anyQ4) {
+    document.querySelector('.q4-table').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return 'Q4: 시대인재 학원 서비스 중 최소 1개 이상 체크해주세요.';
+  }
+  // Q20: at least 1위 선택 + 동일 순위 중복 금지
+  if (!checkQ20Ranks()) {
+    document.getElementById('q20-table').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return 'Q20: 동일한 순위(1·2·3)는 한 번만 선택할 수 있습니다.';
+  }
+  const anyQ20 = q20Names.some(n => form.querySelector(`input[name="${n}"]:checked`));
+  if (!anyQ20) {
+    document.getElementById('q20-table').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return 'Q20: 최소 1위 1개는 선택해주세요.';
+  }
+  return null;
+}
+
+// ============ Submit ============
+function downloadCSV(data) {
+  const headers = Object.keys(data);
+  const values = headers.map(h => {
+    const v = (data[h] ?? '').toString().replace(/"/g, '""');
+    return `"${v}"`;
+  });
+  const csv = '﻿' + headers.join(',') + '\n' + values.join(',');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `sidaeC_survey_${Date.now()}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('survey').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errorBox = document.getElementById('form-error');
+  const successBox = document.getElementById('form-success');
+  errorBox.classList.add('hidden');
+  successBox.classList.add('hidden');
+
+  const errMsg = validate();
+  if (errMsg) {
+    errorBox.textContent = errMsg;
+    errorBox.classList.remove('hidden');
+    return;
+  }
+
+  const data = collectData();
+  const submitBtn = document.getElementById('submit-btn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = '제출 중...';
+
+  try {
+    if (SUBMIT_URL) {
+      // Apps Script Web App POST (no-cors fallback)
+      await fetch(SUBMIT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data)
+      });
+      successBox.classList.remove('hidden');
+      successBox.scrollIntoView({ behavior: 'smooth' });
+      submitBtn.classList.add('hidden');
+    } else {
+      // Fallback: download CSV locally
+      downloadCSV(data);
+      successBox.textContent = 'CSV 파일이 다운로드되었습니다. 운영자에게 전달해주세요.';
+      successBox.classList.remove('hidden');
+      successBox.scrollIntoView({ behavior: 'smooth' });
+      submitBtn.disabled = false;
+      submitBtn.textContent = '다시 제출하기';
+    }
+  } catch (err) {
+    console.error(err);
+    errorBox.textContent = '제출 중 오류가 발생했습니다. 다시 시도해주세요.';
+    errorBox.classList.remove('hidden');
+    submitBtn.disabled = false;
+    submitBtn.textContent = '제출하기';
+  }
+});
+
+// initial
+applyBranch();
+updateProgress();
+</script>
+</body>
+</html>
