@@ -1,0 +1,6 @@
+
+# === 응답 PII 가드 (이 repo는 public Pages — 응답/분석 파일 금지) ===
+*.csv
+*.xlsx
+responses/
+*_responses*
